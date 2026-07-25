@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# package-lock.json and yarn.lock files 
+package-lock.json
+yarn.lock
