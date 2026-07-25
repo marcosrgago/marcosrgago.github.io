@@ -1,0 +1,90 @@
+---
+---
+
+<button
+  type="button"
+  id="scroll-to-top"
+  class="scroll-to-top"
+  aria-label="Volver arriba / Scroll to top"
+  title="Volver arriba"
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById('scroll-to-top');
+
+  if (btn) {
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+
+    // Smooth scroll to top when clicked
+    btn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    });
+  }
+</script>
+
+<style>
+  .scroll-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 90;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(13, 30, 53, 0.85);
+    border: 1.5px solid var(--border);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .scroll-to-top:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(13, 30, 53, 0.95);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 24px var(--accent-glow);
+  }
+
+  .scroll-to-top:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  @media (max-width: 600px) {
+    .scroll-to-top {
+      bottom: 1.25rem;
+      right: 1.25rem;
+      width: 42px;
+      height: 42px;
+    }
+  }
+</style>

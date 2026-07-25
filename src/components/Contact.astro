@@ -1,0 +1,173 @@
+---
+import { translations } from '../i18n/translations';
+const t = translations.es;
+
+const contactLinks = [
+  {
+    icon: 'email',
+    label: 'Email',
+    value: 'marcos@example.com',
+    href: 'mailto:marcos@example.com',
+    i18nKey: 'contact.email_desc',
+    description: t['contact.email_desc'],
+  },
+  {
+    icon: 'github',
+    label: 'GitHub',
+    value: 'github.com/marcosrgago',
+    href: 'https://github.com/marcosrgago',
+    i18nKey: 'contact.github_desc',
+    description: t['contact.github_desc'],
+  },
+  {
+    icon: 'instagram',
+    label: 'Instagram',
+    value: 'instagram.com/marcosrgago',
+    href: 'https://instagram.com/marcosrgago',
+    i18nKey: 'contact.instagram_desc',
+    description: t['contact.instagram_desc'],
+  },
+];
+---
+
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label" data-i18n="contact.label">{t['contact.label']}</p>
+      <h2 class="section-title" data-i18n="contact.title">{t['contact.title']}</h2>
+      <p class="contact-intro" data-i18n="contact.intro">{t['contact.intro']}</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Contact cards -->
+      <div class="contact-cards reveal reveal-delay-1">
+        {contactLinks.map((link, i) => (
+          <a href={link.href} target="_blank" rel="noopener noreferrer" class="card contact-card" id={`contact-card-${i}`}>
+            <div class="contact-icon-wrap">
+              {link.icon === 'email' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M3 8l9 6 9-6m0 10H3a2 2 0 01-2-2V6a2 2 0 012-2h18a2 2 0 012 2v10a2 2 0 01-2 2z"/></svg>
+              )}
+              {link.icon === 'github' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              )}
+              {link.icon === 'instagram' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              )}
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">{link.label}</span>
+              <span class="contact-value">{link.value}</span>
+              <span class="contact-desc" data-i18n={link.i18nKey}>{link.description}</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        ))}
+      </div>
+
+      <!-- CTA card -->
+      <div class="cta-card reveal reveal-delay-2">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <h3 class="cta-title" data-i18n="contact.cta_title">{t['contact.cta_title']}</h3>
+        <p class="cta-desc" data-i18n="contact.cta_desc">{t['contact.cta_desc']}</p>
+        <ul class="cta-features">
+          <li data-i18n="contact.feat1">{t['contact.feat1']}</li>
+          <li data-i18n="contact.feat2">{t['contact.feat2']}</li>
+          <li data-i18n="contact.feat3">{t['contact.feat3']}</li>
+          <li data-i18n="contact.feat4">{t['contact.feat4']}</li>
+        </ul>
+        <a href="mailto:marcos@example.com" class="btn btn-primary cta-btn" id="contact-email-btn">
+          <span data-i18n="contact.email_btn">{t['contact.email_btn']}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    background: linear-gradient(180deg, transparent, rgba(10,22,40,.6));
+  }
+  .contact-intro {
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+  }
+  .contact-icon-wrap {
+    width: 48px; height: 48px;
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    border-radius: var(--radius-sm);
+    background: rgba(59,130,246,.1);
+    color: var(--accent);
+    border: 1px solid rgba(59,130,246,.2);
+  }
+  .contact-info { flex: 1; display: flex; flex-direction: column; gap: .15rem; }
+  .contact-label { font-size: .75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+  .contact-value { font-family: var(--font-heading); font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+  .contact-desc { font-size: .8rem; color: var(--text-secondary); }
+  .contact-arrow { color: var(--text-muted); transition: var(--transition); }
+  .contact-card:hover .contact-arrow { color: var(--accent); transform: translateX(4px); }
+
+  .cta-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(59,130,246,.25);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute;
+    width: 300px; height: 300px;
+    top: -100px; right: -100px;
+    background: radial-gradient(circle, rgba(59,130,246,.15), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin-bottom: .75rem;
+    position: relative;
+  }
+  .cta-desc {
+    color: var(--text-secondary);
+    font-size: .9rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+  .cta-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-bottom: 1.75rem;
+    position: relative;
+  }
+  .cta-features li {
+    font-size: .875rem;
+    color: var(--text-secondary);
+    padding-left: .25rem;
+  }
+  .cta-btn { width: fit-content; position: relative; }
+
+  @media (max-width: 800px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>

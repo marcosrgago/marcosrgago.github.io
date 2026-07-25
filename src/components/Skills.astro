@@ -1,0 +1,109 @@
+---
+import { translations } from '../i18n/translations';
+const t = translations.es;
+
+const skillGroups = [
+  {
+    category: 'Frontend',
+    icon: '🎨',
+    color: '#3b82f6',
+    skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Astro', 'Svelte', 'Tailwind CSS'],
+  },
+  {
+    category: 'Backend',
+    icon: '⚙️',
+    color: '#8b5cf6',
+    skills: ['Node.js', 'Express', 'NestJS', 'Python', 'FastAPI', 'GraphQL', 'REST APIs'],
+  },
+  {
+    category: 'Bases de Datos',
+    icon: '🗄️',
+    color: '#06b6d4',
+    skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Prisma', 'Supabase'],
+  },
+  {
+    category: 'DevOps & Tools',
+    icon: '🛠️',
+    color: '#f59e0b',
+    skills: ['Docker', 'GitHub Actions', 'Vercel', 'Netlify', 'Linux', 'Git', 'Figma'],
+  },
+];
+---
+
+<section class="section skills-section" id="skills">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label" data-i18n="skills.label">{t['skills.label']}</p>
+      <h2 class="section-title" data-i18n="skills.title">{t['skills.title']}</h2>
+      <p class="skills-intro" data-i18n="skills.intro">{t['skills.intro']}</p>
+    </div>
+
+    <div class="skills-grid">
+      {skillGroups.map((group, gi) => (
+        <div class={`skill-group card reveal reveal-delay-${gi + 1}`} id={`skill-group-${gi}`} style={`--group-color: ${group.color}`}>
+          <div class="skill-group-header">
+            <span class="group-icon" aria-hidden="true">{group.icon}</span>
+            <h3 class="group-title">{group.category}</h3>
+          </div>
+          <div class="skill-pills">
+            {group.skills.map(skill => (
+              <span class="skill-pill">{skill}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-intro {
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-group {
+    padding: 1.5rem;
+  }
+  .skill-group:hover { border-color: color-mix(in srgb, var(--group-color) 50%, transparent); }
+  .skill-group-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .group-icon { font-size: 1.4rem; }
+  .group-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--group-color);
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .skill-pill {
+    padding: .3rem .75rem;
+    border-radius: 50px;
+    font-size: .78rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    background: color-mix(in srgb, var(--group-color) 10%, transparent);
+    color: color-mix(in srgb, var(--group-color) 80%, var(--text-primary));
+    border: 1px solid color-mix(in srgb, var(--group-color) 20%, transparent);
+    transition: var(--transition);
+    cursor: default;
+  }
+  .skill-pill:hover {
+    background: color-mix(in srgb, var(--group-color) 20%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .skills-section { background: linear-gradient(180deg, transparent, rgba(10,22,40,.5), transparent); }
+</style>

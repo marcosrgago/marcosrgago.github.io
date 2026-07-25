@@ -1,0 +1,188 @@
+---
+import { translations } from '../i18n/translations';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Marcos Rivas Gago — Full Stack Developer',
+  description = 'Portfolio personal de Marcos Rivas Gago, Full Stack Developer & Designer.',
+} = Astro.props;
+
+const siteUrl = 'https://marcosrgago.github.io';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Primary Meta -->
+    <title id="meta-title">{title}</title>
+    <meta name="description" id="meta-desc" content={description} />
+    <meta name="author" content="Marcos Rivas Gago" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${siteUrl}/og-image.png`} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}/og-image.png`} />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Prevent flash of wrong theme -->
+    <script is:inline>
+      (function(){
+        try {
+          var theme = localStorage.getItem('theme-preference');
+          if (theme === 'system' || !theme) {
+            theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          if (theme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <slot />
+
+    <!-- Global Client i18n, Theme & Bidirectional Parallax Controller -->
+    <script is:inline define:vars={{ translations }}>
+      window.I18N_DICTIONARY = translations;
+
+      function updateLangToggle(lang) {
+        document.querySelectorAll('#lang-toggle .toggle-option').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang-value') === lang);
+        });
+      }
+
+      function setLanguage(lang) {
+        const dict = window.I18N_DICTIONARY[lang];
+        if (!dict) return;
+
+        document.documentElement.lang = lang;
+        localStorage.setItem('user-lang', lang);
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        updateLangToggle(lang);
+
+        if (dict['meta.title']) {
+          document.title = dict['meta.title'];
+        }
+      }
+
+      window.setLanguage = setLanguage;
+
+      function resolveSystemTheme() {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function updateThemeToggle(preference) {
+        document.querySelectorAll('#theme-toggle .toggle-option').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-theme-value') === preference);
+        });
+      }
+
+      function setTheme(preference) {
+        localStorage.setItem('theme-preference', preference);
+        const resolved = preference === 'system' ? resolveSystemTheme() : preference;
+        document.documentElement.setAttribute('data-theme', resolved);
+        updateThemeToggle(preference);
+      }
+
+      window.setTheme = setTheme;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // 1. Theme init
+        const savedTheme = localStorage.getItem('theme-preference');
+        if (savedTheme) {
+          setTheme(savedTheme);
+        } else {
+          setTheme('dark');
+        }
+
+        // Listen for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          const pref = localStorage.getItem('theme-preference') || 'dark';
+          if (pref === 'system') {
+            setTheme('system');
+          }
+        });
+
+        // 2. Language init
+        const savedLang = localStorage.getItem('user-lang');
+        if (savedLang) {
+          setLanguage(savedLang);
+        } else if (navigator.language && navigator.language.startsWith('en')) {
+          setLanguage('en');
+        } else {
+          updateLangToggle('es');
+        }
+
+        // 3. Bidirectional IntersectionObserver for Both Up & Down Scroll Reveal
+        const observerOptions = {
+          root: null,
+          rootMargin: '-30px 0px -30px 0px',
+          threshold: 0.08,
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+            } else {
+              // Removes revealed state so scrolling back UP or DOWN re-animates the section entry!
+              entry.target.classList.remove('is-revealed');
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 3. Smooth Continuous Parallax Effect on Scroll (Up and Down)
+        const blobs = document.querySelectorAll('.hero-blob');
+        const avatar = document.querySelector('.hero-avatar-wrap');
+
+        window.addEventListener('scroll', () => {
+          const scrolled = window.scrollY;
+
+          // Continuous Parallax for Hero background blobs
+          blobs.forEach((blob, index) => {
+            const speed = (index + 1) * 0.12;
+            blob.style.transform = `translateY(${scrolled * speed}px)`;
+          });
+
+          // Subtle parallax float for Hero Avatar
+          if (avatar) {
+            avatar.style.transform = `translateY(calc(-50% + ${scrolled * 0.15}px))`;
+          }
+        }, { passive: true });
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

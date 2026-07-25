@@ -1,0 +1,256 @@
+---
+import { translations } from '../i18n/translations';
+const t = translations.es;
+---
+
+<section class="hero" id="home">
+  <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span data-i18n="hero.badge">{t['hero.badge']}</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span data-i18n="hero.greeting">{t['hero.greeting']}</span><br/>
+      <span class="hero-first-name">Marcos</span>
+      <span class="hero-last-name">Rivas Gago</span>
+    </h1>
+
+    <p class="hero-subtitle" data-i18n="hero.subtitle">{t['hero.subtitle']}</p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary" id="hero-projects-btn">
+        <span data-i18n="hero.cta_primary">{t['hero.cta_primary']}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-outline" id="hero-contact-btn" data-i18n="hero.cta_secondary">{t['hero.cta_secondary']}</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number" data-i18n="hero.stat1_value">{t['hero.stat1_value']}</span>
+        <span class="stat-label" data-i18n="hero.stat1_label">{t['hero.stat1_label']}</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-number" data-i18n="hero.stat2_value">{t['hero.stat2_value']}</span>
+        <span class="stat-label" data-i18n="hero.stat2_label">{t['hero.stat2_label']}</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-number" data-i18n="hero.stat3_value">{t['hero.stat3_value']}</span>
+        <span class="stat-label" data-i18n="hero.stat3_label">{t['hero.stat3_label']}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating avatar -->
+  <div class="hero-avatar-wrap" aria-hidden="true">
+    <div class="hero-avatar-ring"></div>
+    <div class="hero-avatar">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="avatarGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="url(#avatarGrad)" opacity=".15"/>
+        <circle cx="100" cy="80" r="38" fill="url(#avatarGrad)" opacity=".7"/>
+        <ellipse cx="100" cy="170" rx="60" ry="40" fill="url(#avatarGrad)" opacity=".5"/>
+      </svg>
+      <span class="avatar-initials">MRG</span>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--gradient-hero);
+    padding-top: 80px;
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero-blob-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(59,130,246,.18), transparent 70%);
+    top: -200px; left: -100px;
+  }
+  .hero-blob-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(139,92,246,.14), transparent 70%);
+    top: 40%; right: -50px;
+  }
+  .hero-blob-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(6,182,212,.1), transparent 70%);
+    bottom: 5%; left: 30%;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem 1rem;
+    border-radius: 50px;
+    background: rgba(59,130,246,.1);
+    border: 1px solid rgba(59,130,246,.25);
+    font-size: .8rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse-glow 2s ease infinite;
+    box-shadow: 0 0 8px #22c55e;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    animation: fadeUp .7s .15s ease both;
+  }
+  .hero-first-name {
+    display: block;
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    line-height: 1.05;
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-last-name {
+    display: block;
+    font-size: clamp(2.8rem, 7.5vw, 4.8rem);
+    font-weight: 600;
+    margin-top: -0.15rem;
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin-bottom: 2.25rem;
+    line-height: 1.7;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    animation: fadeUp .7s .25s ease both;
+  }
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .stat { display: flex; flex-direction: column; gap: .15rem; }
+  .stat-number {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: .78rem; color: var(--text-muted); font-weight: 500; }
+  .stat-divider { width: 1px; height: 40px; background: var(--border); }
+
+  .hero-avatar-wrap {
+    position: absolute;
+    right: clamp(2rem, 8vw, 10rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    animation: float 5s ease-in-out infinite;
+  }
+  .hero-avatar {
+    width: clamp(180px, 22vw, 280px);
+    height: clamp(180px, 22vw, 280px);
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px var(--accent-glow), 0 0 120px rgba(139,92,246,.1);
+  }
+  .hero-avatar svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .avatar-initials {
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-avatar-ring {
+    position: absolute;
+    inset: -12px; border-radius: 50%;
+    border: 1.5px dashed rgba(59,130,246,.3);
+    animation: spin-slow 20s linear infinite;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .scroll-indicator span {
+    display: block;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent-2);
+    animation: fadeIn 1s ease infinite alternate;
+  }
+  .scroll-indicator span:nth-child(2) { animation-delay: .2s; }
+  .scroll-indicator span:nth-child(3) { animation-delay: .4s; }
+
+  @media (max-width: 800px) {
+    .hero-content { max-width: 100%; }
+    .hero-avatar-wrap { display: none; }
+    .hero-stats { gap: 1.25rem; }
+  }
+</style>
